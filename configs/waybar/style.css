@@ -1,0 +1,38 @@
+* {
+    font-family: "JetBrains Mono", sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+window#waybar {
+    background-color: rgba(5, 5, 5, 0.85); /* 95% Jet Black with slight blur */
+    color: #c5c8c6;
+    border-bottom: 1px solid rgba(58, 31, 93, 0.4); /* Faint purple underline */
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: #555555;
+    background: transparent;
+}
+
+#workspaces button.active {
+    color: #cba6f7; /* Nocturne Neon Purple */
+}
+
+#clock, #cpu, #memory, #pulseaudio, #battery, #custom-mission {
+    padding: 0 12px;
+    color: #c5c8c6;
+}
+
+#custom-mission {
+    color: #8a2be2; /* Subtle dark magenta for the mission */
+}
+
+#battery.warning { color: #f9e2af; }
+#battery.critical { color: #f38ba8; }
