@@ -1,0 +1,70 @@
+/* -----------------------------------------------------
+ * PROJECT NOCTURNE: COMMAND PALETTE
+ * ----------------------------------------------------- */
+
+configuration {
+    modi: "drun,run";
+    show-icons: false; /* Stripped out for minimal text-only elegance */
+    font: "JetBrainsMono Nerd Font 11";
+    display-drun: "EXECUTE";
+    drun-display-format: "{name}";
+}
+
+* {
+    /* The Nocturne Palette */
+    bg: #050505e6;         /* 95% Jet Black with slight blur transparency */
+    fg: #6c7086;           /* Subtle grey for unselected text */
+    fg-active: #c5c8c6;    /* Bright grey for typing */
+    accent: #1f0d33;       /* Very dark violet for selection background */
+    accent-text: #cba6f7;  /* Neon purple for selected text */
+    border-color: #3a1f5d; /* Faint purple border leak */
+
+    background-color: transparent;
+    text-color: @fg;
+    margin: 0;
+    padding: 0;
+}
+
+window {
+    width: 30%;
+    background-color: @bg;
+    border: 1px solid;
+    border-color: @border-color;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+prompt {
+    text-color: @accent-text;
+    padding: 0 15px 15px 0;
+    font: "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    placeholder: "Initialize process...";
+    placeholder-color: #333333;
+    text-color: @fg-active;
+    padding: 0 0 15px 0;
+}
+
+listview {
+    lines: 7;
+    border: 0;
+    padding: 10px 0 0 0;
+    spacing: 5px;
+}
+
+element {
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+element selected {
+    background-color: @accent;
+    text-color: @accent-text;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
+}
