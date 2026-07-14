@@ -1,6 +1,7 @@
 * {
-    font-family: "JetBrains Mono", sans-serif;
-    font-size: 11px;
+    /* Injecting the Nerd Font for iconography */
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 12px;
     font-weight: bold;
     border: none;
     border-radius: 0;
@@ -10,28 +11,36 @@
 }
 
 window#waybar {
-    background-color: rgba(5, 5, 5, 0.85); /* 95% Jet Black with slight blur */
+    background-color: rgba(5, 5, 5, 0.60); /* Even more transparent for elegance */
     color: #c5c8c6;
-    border-bottom: 1px solid rgba(58, 31, 93, 0.4); /* Faint purple underline */
+    border-bottom: 1px solid rgba(58, 31, 93, 0.3); 
 }
 
 #workspaces button {
-    padding: 0 8px;
+    padding: 0 10px;
     color: #555555;
     background: transparent;
 }
 
 #workspaces button.active {
-    color: #cba6f7; /* Nocturne Neon Purple */
+    color: #cba6f7;
 }
 
-#clock, #cpu, #memory, #pulseaudio, #battery, #custom-mission {
-    padding: 0 12px;
+/* Center Identity */
+#custom-identity {
+    color: #6c7086; /* Subtle grey so it whispers, not screams */
+    letter-spacing: 1px;
+}
+
+/* Right side modules */
+#mpris, #network, #pulseaudio, #battery, #clock, #custom-power {
+    padding: 0 10px;
     color: #c5c8c6;
 }
 
-#custom-mission {
-    color: #8a2be2; /* Subtle dark magenta for the mission */
+/* Accent the icons with soft purple */
+#network, #pulseaudio, #battery, #custom-power {
+    color: #a6adc8;
 }
 
 #battery.warning { color: #f9e2af; }
