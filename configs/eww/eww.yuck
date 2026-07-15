@@ -1,0 +1,17 @@
+(defwindow mission
+    :monitor 0
+    :geometry (geometry :x "20px"
+                        :y "60px"
+                        :width "300px"
+                        :height "180px"
+                        :anchor "top right")
+    :stacking "bottom"
+    :exclusive false
+    (box :class "container"
+         :orientation "v"
+         :space-evenly false
+         (label :class "title" :text "MISSION OBJECTIVE")
+         (label :class "objective" :text "Master Linux.")
+         (label :class "objective" :text "Build in public.")
+         (label :class "objective" :text "Help others.")
+         (label :class "progress" :text "Progress: 42%")))

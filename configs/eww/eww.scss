@@ -1,0 +1,33 @@
+* {
+    all: unset;
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+}
+
+.container {
+    background-color: rgba(5, 5, 5, 0.85); /* 95% Jet Black Frosted Glass */
+    border: 1px solid rgba(58, 31, 93, 0.5); /* Faint purple border leak */
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.title {
+    color: #6c7086; /* Subtle grey header */
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.objective {
+    color: #c5c8c6; /* Clean white/grey text */
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.progress {
+    color: #cba6f7; /* Neon purple highlight */
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
