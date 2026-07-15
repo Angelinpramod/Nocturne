@@ -41,3 +41,28 @@ permissions_r = { fg = "#c5c8c6" }
 permissions_w = { fg = "#8a2be2" }
 permissions_x = { fg = "#cba6f7" }
 permissions_s = { fg = "#6c7086" }
+
+
+# -----------------------------------------------------
+# NOCTURNE FILETYPE COLORS
+# -----------------------------------------------------
+[filetype]
+rules = [
+    # Override directories with a Deep Cyber-Noir Pink
+    { name = "*/", fg = "#d2599c", bold = true },
+    
+    # Hidden files blend into the background (Subtle Grey)
+    { name = ".*", fg = "#6c7086" },
+    
+    # Images and Videos glow in Neon Purple
+    { mime = "image/*", fg = "#cba6f7" },
+    { mime = "video/*", fg = "#cba6f7" },
+    
+    # Archives (zip, tar, gz) colored in Deep Magenta
+    { mime = "application/zip", fg = "#8a2be2" },
+    { mime = "application/gzip", fg = "#8a2be2" },
+    { mime = "application/x-tar", fg = "#8a2be2" },
+    
+    # Fallback for standard files (Clean White/Grey)
+    { name = "*", fg = "#c5c8c6" }
+]
