@@ -18,11 +18,11 @@
 
 
 
-# --- HARDWARE SENSORS ---
+;; --- HARDWARE SENSORS ---
 (defpoll gpu_util :interval "2s" "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits || echo 0")
 (defpoll battery_cap :interval "1m" "cat /sys/class/power_supply/BAT*/capacity | head -n 1 || echo 0")
 
-# --- TELEMETRY WIDGET ---
+;;--- TELEMETRY WIDGET ---
 (defwindow telemetry
     :monitor 0
     :geometry (geometry :x "20px"
