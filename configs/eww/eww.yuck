@@ -1,10 +1,10 @@
 (defwindow mission
     :monitor 0
     :geometry (geometry :x "20px"
-                        :y "60px"
-                        :width "300px"
-                        :height "180px"
-                        :anchor "top right")
+                        :y "20px"
+                        :width "280px"
+                        :height "140px"
+                        :anchor "bottom right")
     :stacking "bottom"
     :exclusive false
     (box :class "container"
@@ -15,3 +15,43 @@
          (label :class "objective" :text "Build in public.")
          (label :class "objective" :text "Help others.")
          (label :class "progress" :text "Progress: 42%")))
+
+
+
+# --- HARDWARE SENSORS ---
+(defpoll gpu_util :interval "2s" "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits || echo 0")
+(defpoll battery_cap :interval "1m" "cat /sys/class/power_supply/BAT*/capacity | head -n 1 || echo 0")
+
+# --- TELEMETRY WIDGET ---
+(defwindow telemetry
+    :monitor 0
+    :geometry (geometry :x "20px"
+                        :y "180px"
+                        :width "280px"
+                        :height "160px"
+                        :anchor "bottom right")
+    :stacking "bottom"
+    :exclusive false
+    (box :class "container"
+         :orientation "v"
+         :space-evenly false
+         
+         (label :class "title" :text "SYSTEM TELEMETRY")
+         
+         (box :class "metric-row" :orientation "h" :space-evenly true
+              (label :class "metric-label" :text "CPU" :halign "start")
+              (label :class "metric-value" :text "${round(EWW_CPU.avg, 0)}%" :halign "end"))
+              
+         (box :class "metric-row" :orientation "h" :space-evenly true
+              (label :class "metric-label" :text "RAM" :halign "start")
+              (label :class "metric-value" :text "${round(EWW_RAM.used_mem / 1073741824, 1)} GB" :halign "end"))
+              
+         (box :class "metric-row" :orientation "h" :space-evenly true
+              (label :class "metric-label" :text "GPU" :halign "start")
+              (label :class "metric-value" :text "${gpu_util}%" :halign "end"))
+              
+         (box :class "metric-row" :orientation "h" :space-evenly true
+              (label :class "metric-label" :text "BAT" :halign "start")
+              (label :class "metric-value" :text "${battery_cap}%" :halign "end"))
+    )
+)
