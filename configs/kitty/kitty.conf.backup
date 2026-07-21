@@ -1,0 +1,20 @@
+# Fonts
+font_family      JetBrainsMono Nerd Font
+bold_font        auto
+italic_font      auto
+bold_italic_font auto
+font_size        10.0
+
+# Window Layout
+window_padding_width 5
+hide_window_decorations yes
+
+# Colors & Transparency
+background #000000
+foreground #cba6f7
+background_opacity 0.30
+
+# Glowing Purple Cursor
+cursor #cba6f7
+cursor_text_color #000000
+cursor_shape block

@@ -1,0 +1,46 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# --- THE LAYOUT ---
+# Added $username so it shows before the directory
+format = "$username$directory$git_branch$git_status$character"
+add_newline = false 
+
+# --- USERNAME ---
+[username]
+show_always = true
+style_user = "bold #8C50AA" # Deep Cyber-Noir Purple
+format = "[$user ]($style)"
+
+# --- THE PROMPT CHARACTER ---
+[character]
+success_symbol = "[❯](bold #AA82FF)" # Soft Nocturne purple
+error_symbol = "[❯](bold #FF4A4A)"   # Muted red if a command fails
+vicmd_symbol = "[❮](bold #8C50AA)"
+
+# --- THE DIRECTORY ---
+[directory]
+style = "bold #D2AAE6" # Mauve/Lavender
+format = "[$path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = false
+
+# --- GIT INTEGRATION ---
+[git_branch]
+symbol = " "
+style = "italic #888888" # Dark grey for ultimate subtlety
+format = "[$symbol$branch ]($style)"
+
+[git_status]
+style = "italic #8C50AA" # Deep purple
+format = '([$all_status$ahead_behind]($style) )'
+
+# --- DISABLE DEFAULT CLUTTER ---
+[package]
+disabled = true
+[nodejs]
+disabled = true
+[python]
+disabled = true
+[golang]
+disabled = true

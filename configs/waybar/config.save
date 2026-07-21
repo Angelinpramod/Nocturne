@@ -1,0 +1,22 @@
+n
+{
+    "layer": "top",
+    "position": "bottom",
+    "margin-bottom": 10,
+    "height": 45,
+    "width": 600, 
+    "spacing": 8,
+    "modules-center": ["wlr/taskbar"],
+    
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 32,
+        "icon-theme": "Papirus-Dark",
+        "on-click": "activate",
+        "on-click-middle": "close",
+        "on-click-right": "minimize-raise",
+        "ignore-list": [
+            "rofi"
+        ]
+    }
+}

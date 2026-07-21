@@ -1,0 +1,30 @@
+* {
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background-color: rgba(10, 5, 15, 0.65);
+    border: 1px solid rgba(140, 80, 170, 0.35);
+    border-radius: 24px; /* Perfect pill shape */
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+#taskbar button {
+    padding: 4px 12px;
+    margin: 4px 2px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+#taskbar button:hover {
+    background-color: rgba(170, 130, 255, 0.15);
+    box-shadow: 0px 0px 10px rgba(170, 130, 255, 0.2);
+}
+
+/* The glowing purple indicator for active apps */
+#taskbar button.active {
+    background-color: rgba(170, 130, 255, 0.2);
+    border-bottom: 2px solid #8C50AA;
+    box-shadow: 0px 4px 15px rgba(140, 80, 170, 0.4);
+}

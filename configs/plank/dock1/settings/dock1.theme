@@ -1,0 +1,7 @@
+[PlankThemeVibe]
+# Background color and transparency (RGBA)
+Color=0.0,0.0,0.0,0.65
+# Corner rounding
+CornerRadius=12
+# Padding around icons
+ItemPadding=4

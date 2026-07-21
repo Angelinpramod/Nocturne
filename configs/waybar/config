@@ -1,0 +1,50 @@
+[
+    {
+        "name": "topbar",
+        "layer": "top",
+        "position": "top",
+        "height": 40,
+        "modules-left": ["hyprland/workspaces", "mpris"],
+        "modules-center": ["clock"],
+        "modules-right": ["pulseaudio", "network", "battery", "custom/power", "tray"],
+        
+        "clock": {
+            "format": "{:%H:%M}"
+        },
+        "mpris": {
+            "format": "{player_icon} {title}",
+            "format-paused": "",
+            "format-stopped": "",
+            "player-icons": {
+                "default": "▶",
+                "spotify": ""
+            },
+            "max-length": 25
+        },
+        "pulseaudio": {
+            "format": "{icon}  {volume}%",
+            "format-muted": " Muted",
+            "format-icons": {
+                "default": ["", "", ""]
+            },
+            "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        },
+        "network": {
+            "format-wifi": "",
+            "format-disconnected": "⚠",
+            "tooltip-format-wifi": "{essid} ({signalStrength}%)"
+        },
+        "battery": {
+            "states": {
+                "warning": 20,
+                "critical": 10
+            },
+            "format": "{icon}  {capacity}%",
+            "format-icons": ["", "", "", "", ""] 
+        },
+        "custom/power": {
+            "format": "⏻",
+            "on-click": "~/.config/waybar/power.sh"
+        }
+    },
+]
