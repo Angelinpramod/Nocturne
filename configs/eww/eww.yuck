@@ -1,57 +1,64 @@
-(defwindow mission
-    :monitor 0
-    :geometry (geometry :x "20px"
-                        :y "20px"
-                        :width "280px"
-                        :height "140px"
-                        :anchor "bottom right")
-    :stacking "bottom"
-    :exclusive false
-    (box :class "container"
-         :orientation "v"
-         :space-evenly false
-         (label :class "title" :text "MISSION OBJECTIVE")
-         (label :class "objective" :text "Master Linux.")
-         (label :class "objective" :text "Build in public.")
-         (label :class "objective" :text "Help others.")
-         (label :class "progress" :text "Progress: 42%")))
-
-
-
-;; --- HARDWARE SENSORS ---
+;; --- DATA POLLING ---
 (defpoll gpu_util :interval "2s" "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits || echo 0")
 (defpoll battery_cap :interval "1m" "cat /sys/class/power_supply/BAT*/capacity | head -n 1 || echo 0")
+(defpoll current_mission :interval "5s" "cat ~/Project-Nocturne/mission.txt || echo 'Awaiting directives...'")
+(defpoll current_time :interval "1s" "date '+%H:%M'")
+(defpoll current_day :interval "1h" "date '+%A'")
+(defpoll current_date :interval "1h" "date '+%d %b %Y'")
 
-;;--- TELEMETRY WIDGET ---
-(defwindow telemetry
+;; --- UNIFIED DASHBOARD ---
+(defwindow dashboard
     :monitor 0
     :geometry (geometry :x "20px"
-                        :y "180px"
-                        :width "280px"
-                        :height "160px"
+                        :y "20px" 
+                        :width "320px" 
+                        :height "600px"
                         :anchor "bottom right")
     :stacking "bottom"
     :exclusive false
-    (box :class "container"
-         :orientation "v"
-         :space-evenly false
+    (box :class "container" :orientation "v" :space-evenly false
          
-         (label :class "title" :text "SYSTEM TELEMETRY")
+         ;; 1. CLOCK SECTION
+         (box :class "clock-section" :orientation "v" :space-evenly false
+              (label :class "date-text" :text current_day :halign "start")
+              (label :class "date-text" :text current_date :halign "start")
+              (label :class "time-text" :text current_time :halign "start"))
+              
+         (box :class "divider")
          
-         (box :class "metric-row" :orientation "h" :space-evenly true
-              (label :class "metric-label" :text "CPU" :halign "start")
-              (label :class "metric-value" :text "${round(EWW_CPU.avg, 0)}%" :halign "end"))
+         ;; 2. SYSTEM SECTION
+         (box :class "system-section" :orientation "v" :space-evenly false :spacing 5
+              (label :class "title" :text "SYSTEM " :halign "start" :show-truncated false)
               
-         (box :class "metric-row" :orientation "h" :space-evenly true
-              (label :class "metric-label" :text "RAM" :halign "start")
-              (label :class "metric-value" :text "${round(EWW_RAM.used_mem / 1073741824, 1)} GB" :halign "end"))
-              
-         (box :class "metric-row" :orientation "h" :space-evenly true
-              (label :class "metric-label" :text "GPU" :halign "start")
-              (label :class "metric-value" :text "${gpu_util}%" :halign "end"))
-              
-         (box :class "metric-row" :orientation "h" :space-evenly true
-              (label :class "metric-label" :text "BAT" :halign "start")
-              (label :class "metric-value" :text "${battery_cap}%" :halign "end"))
+              (box :class "metric-group" :orientation "v" :space-evenly false
+                   (box :orientation "h" :space-evenly true
+                        (label :class "metric-label" :text "CPU" :halign "start")
+                        (label :class "metric-value" :text "${round(EWW_CPU.avg, 0)}%" :halign "end"))
+                   (graph :class "metric-graph" :value {EWW_CPU.avg} :thickness 1 :time-range "30s" :min 0 :max 100 :height 20))
+                   
+              (box :class "metric-group" :orientation "v" :space-evenly false
+                   (box :orientation "h" :space-evenly true
+                        (label :class "metric-label" :text "RAM" :halign "start")
+                        (label :class "metric-value" :text "${round(EWW_RAM.used_mem / 1073741824, 1)}G / ${round(EWW_RAM.total_mem / 1073741824, 0)}G" :halign "end"))
+                   (graph :class "metric-graph" :value {EWW_RAM.used_mem_perc} :thickness 1 :time-range "30s" :min 0 :max 100 :height 20))
+                   
+              (box :class "metric-group" :orientation "v" :space-evenly false
+                   (box :orientation "h" :space-evenly true
+                        (label :class "metric-label" :text "GPU" :halign "start")
+                        (label :class "metric-value" :text "${gpu_util}%" :halign "end"))
+                   (graph :class "metric-graph" :value gpu_util :thickness 1 :time-range "30s" :min 0 :max 100 :height 20))
+                   
+              (box :class "metric-group" :orientation "v" :space-evenly false
+                   (box :orientation "h" :space-evenly true
+                        (label :class "metric-label" :text "Battery" :halign "start")
+                        (label :class "metric-value" :text "${battery_cap}%" :halign "end"))
+                   (graph :class "metric-graph" :value battery_cap :thickness 1 :time-range "30s" :min 0 :max 100 :height 20)))
+                   
+         (box :class "divider")
+         
+         ;; 3. MISSION SECTION
+         (box :class "mission-section" :orientation "v" :space-evenly false
+              (label :class "title" :text "MISSION " :halign "start" :show-truncated false)
+              (label :class "objective" :text current_mission :halign "start" :wrap true))
     )
 )

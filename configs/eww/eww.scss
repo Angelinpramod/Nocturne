@@ -1,53 +1,72 @@
+/* --- GLOBAL RESET --- */
 * {
     all: unset;
     font-family: "JetBrainsMono Nerd Font", sans-serif;
 }
 
-.container {
-    background-color: rgba(5, 5, 5, 0.85); /* 95% Jet Black Frosted Glass */
-    border: 1px solid rgba(58, 31, 93, 0.5); /* Faint purple border leak */
-    border-radius: 10px;
-    padding: 20px;
+/* Fix for GTK white background bug */
+window {
+    background-color: transparent;
 }
 
+/* --- THE MASTER GLASS CARD --- */
+.container {
+    background-color: rgba(5, 5, 5, 0.4); /* Deep frosted glass */
+    border: 1px solid rgba(58, 31, 93, 0.6); /* Purple edge lighting */
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.divider {
+    background-color: rgba(58, 31, 93, 0.4);
+    min-height: 1px;
+    margin: 20px 0px;
+}
+
+/* --- SECTION 1: CLOCK --- */
+.date-text {
+    color: #6c7086;
+    font-size: 13px;
+    margin-bottom: 2px;
+}
+
+.time-text {
+    color: #c5c8c6;
+    font-size: 46px; /* Massive, elegant time readout */
+    font-weight: 300; 
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+/* --- SECTION 2: SYSTEM --- */
 .title {
     color: #6c7086; 
-    font-size: 10px; /* Slightly smaller */
+    font-size: 10px;
     font-weight: 800;
-    margin-bottom: 12px;
     letter-spacing: 2px;
+    margin-bottom: 12px;
 }
 
-.objective {
-    color: #c5c8c6; 
-    font-size: 12px;
-    font-weight: normal; /* Removes the heavy blocky look */
-    margin-bottom: 6px;
-    margin-left: 5px; /* Slight indentation for elegance */
-}
-
-.progress {
-    color: #cba6f7; /* Neon purple highlight */
-    font-size: 13px;
-    font-weight: bold;
-    margin-top: 15px;
-}
-
-/* --- TELEMETRY SPECIFICS --- */
-.metric-row {
-    margin-bottom: 8px;
-    padding-left: 5px;
-    padding-right: 5px;
-}
+.metric-group { margin-bottom: 10px; }
 
 .metric-label {
-    color: #6c7086;
-    font-size: 12px;
-    font-weight: bold;
+    color: #c5c8c6;
+    font-size: 11px;
 }
 
-.metric-value {
-    color: #cba6f7; /* Neon purple data readouts */
+.metric-value { 
+    color: #cba6f7; 
+    font-size: 11px;
+    font-weight: bold; 
+}
+
+.metric-graph {
+    color: #8a2be2; /* Signature neon purple waveform */
+    background-color: transparent;
+}
+
+/* --- SECTION 3: MISSION --- */
+.objective {
+    color: #c5c8c6;
     font-size: 12px;
-    font-weight: bold;
 }

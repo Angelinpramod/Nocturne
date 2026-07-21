@@ -1,47 +1,73 @@
 * {
-    /* Injecting the Nerd Font for iconography */
-    font-family: "JetBrainsMono Nerd Font", sans-serif;
-    font-size: 12px;
-    font-weight: bold;
     border: none;
     border-radius: 0;
     min-height: 0;
-    margin: 0;
-    padding: 0;
+    font-family: "JetBrainsMono Nerd Font";
 }
 
-window#waybar {
-    background-color: rgba(5, 5, 5, 0.60); /* Even more transparent for elegance */
-    color: #c5c8c6;
-    border-bottom: 1px solid rgba(58, 31, 93, 0.3); 
+window#waybar.topbar {
+    background-color: rgba(5, 5, 5, 0.85);
+    color: #E6E6E6;
 }
 
-#workspaces button {
+#workspaces, #clock, #battery, #network, #pulseaudio, #mpris, #tray {
+    padding: 0px 12px;
+    color: #E6E6E6;
+}
+
+#mpris {
+    color: #D2AAE6;
+}
+
+#custom-power {
+    padding: 0px 14px;
+    color: #D2AAE6;
+    transition: all 0.3s ease;
+}
+
+#custom-power:hover {
+    background-color: rgba(140, 80, 170, 0.2);
+    border-radius: 8px;
+}
+
+@keyframes blink {
+    to {
+        background-color: rgba(255, 85, 85, 0.5);
+        color: #ffffff;
+    }
+}
+
+#battery.warning {
+    color: #ffb86c;
+}
+
+#battery.critical {
+    color: #ff5555;
+    animation-name: blink;
+    animation-duration: 0.6s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    border-radius: 8px;
+}
+
+window#waybar.dock {
+    background-color: rgba(5, 5, 5, 0.7);
+    border: 1px solid rgba(140, 80, 170, 0.3);
+    border-radius: 16px;
+}
+
+.dock #taskbar button {
     padding: 0 10px;
-    color: #555555;
     background: transparent;
 }
 
-#workspaces button.active {
-    color: #cba6f7;
+.dock #taskbar button:hover {
+    background-color: rgba(255, 255, 255, 0.05);
 }
 
-/* Center Identity */
-#custom-identity {
-    color: #6c7086; /* Subtle grey so it whispers, not screams */
-    letter-spacing: 1px;
+/* The Purple Glow under active apps */
+.dock #taskbar button.active {
+    border-bottom: 2px solid #8C50AA;
+    box-shadow: 0px -5px 10px rgba(140, 80, 170, 0.4);
 }
-
-/* Right side modules */
-#mpris, #network, #pulseaudio, #battery, #clock, #custom-power {
-    padding: 0 10px;
-    color: #c5c8c6;
-}
-
-/* Accent the icons with soft purple */
-#network, #pulseaudio, #battery, #custom-power {
-    color: #a6adc8;
-}
-
-#battery.warning { color: #f9e2af; }
-#battery.critical { color: #f38ba8; }

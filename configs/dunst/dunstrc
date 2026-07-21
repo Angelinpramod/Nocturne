@@ -5,9 +5,10 @@
 [global]
     # Geometry and Placement
     width = 300
-    height = 100
+    height = (0, 100)
+    offset = (20, 60)
     origin = top-right
-    offset = 20x60
+    
 
     # The Cyber-Noir Aesthetic
     font = JetBrainsMono Nerd Font 10
